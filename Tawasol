@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#5B1F8E" />
+  <link rel="icon" href="data:," />
+  <title>تواصل | بوابة العميل الأصم المباشرة</title>
+  <style>
+    :root {
+      --primary: #5B1F8E;
+      --primary-dark: #2A0E4A;
+      --secondary: #7C3AED;
+      --violet-soft: #F5F0FF;
+      --violet-tint: #EDE9FE;
+      --gold: #F59E0B;
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --border: #DDD0F5;
+      --text: #1F1235;
+      --muted: #5B4B7A;
+      --success: #059669;
+      --warning: #D97706;
+      --danger: #DC2626;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #F8F5FF;
+      color: var(--text);
+      min-height: 100%;
+    }
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #F8F5FF;
+    }
+    .top-bar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #FFFFFF;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 12px rgba(91, 31, 142, 0.24);
+    }
+    .top-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-title { font-weight: 900; font-size: 17px; color: #FFFFFF; }
+    .role-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+    .status-dot.connected { background: #34D399; }
+    .status-dot.failed { background: #F87171; }
+    .officer-meta {
+      font-size: 12px;
+      color: #EDE9FE;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .end-btn {
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(220, 38, 38, 0.92);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .end-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .alert-banner {
+      margin: 10px 12px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.55;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .alert-error { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+    .alert-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .alert-info { background: #EDE9FE; color: #4C1D95; border: 1px solid #C4B5FD; }
+    .retry-link-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .manual-card {
+      margin: 12px 12px 0;
+      background: #FFFFFF;
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .primary-btn {
+      min-height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 10px 16px;
+    }
+    .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .secondary-btn {
+      min-height: 48px;
+      border: 1.5px solid var(--primary);
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 8px 14px;
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px;
+      flex: 1;
+    }
+
+    /* Top Row: Live Camera ALWAYS side-by-side with Interactive Interpreter */
+    .top-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .top-stage-grid {
+        gap: 12px;
+      }
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 18px rgba(91, 31, 142, 0.06);
+      min-width: 0;
+    }
+    @media (min-width: 560px) {
+      .card {
+        border-radius: 20px;
+        padding: 14px;
+        gap: 10px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    @media (min-width: 560px) {
+      .section-title { font-size: 15px; }
+    }
+    .section-pill {
+      background: var(--violet-tint);
+      color: var(--primary);
+      border: 1px solid #C4B5FD;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Interactive Presenter Frame */
+    @keyframes presenterIdleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.012); }
+    }
+    @keyframes presenterSigningWave {
+      0% { transform: translateY(0px) scale(1) rotate(0deg); }
+      20% { transform: translateY(-6px) scale(1.045) rotate(-1.6deg); }
+      45% { transform: translateY(-3px) scale(1.06) rotate(1.6deg); }
+      70% { transform: translateY(-7px) scale(1.04) rotate(-1.2deg); }
+      100% { transform: translateY(0px) scale(1) rotate(0deg); }
+    }
+    @keyframes auraPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(91, 31, 142, 0.25), 0 6px 20px rgba(124, 58, 237, 0.16); }
+      50% { box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.36), 0 10px 28px rgba(91, 31, 142, 0.28); }
+    }
+
+    .presenter-frame {
+      position: relative;
+      width: 100%;
+      height: 165px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 45%, #F3EBFF 100%);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    @media (min-width: 560px) {
+      .presenter-frame { height: 220px; border-radius: 16px; }
+    }
+    .presenter-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      animation: presenterIdleFloat 4.2s ease-in-out infinite;
+      transform-origin: center bottom;
+      will-change: transform;
+    }
+    .presenter-frame.signing-active {
+      border-color: var(--primary);
+      animation: auraPulse 1.3s ease-in-out 3;
+    }
+    .presenter-frame.signing-active img {
+      animation: presenterSigningWave 1.15s ease-in-out 3;
+    }
+    .presenter-motion-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(91, 31, 142, 0.92);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .stage-sub {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.55;
+    }
+    .incoming-sign-box {
+      width: 100%;
+      background: var(--violet-soft);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .incoming-sign-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .incoming-sign-word {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+    .incoming-sign-gesture {
+      background: #FFFFFF;
+      border: 1px solid #C4B5FD;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.55;
+    }
+    .replay-motion-btn {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Live Camera Card */
+    .camera-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .camera-box {
+      position: relative;
+      width: 100%;
+      height: 165px;
+      border-radius: 14px;
+      background: #1C0D33;
+      border: 2px solid var(--primary);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F3E8FF;
+      font-size: 12px;
+      text-align: center;
+      padding: 10px;
+    }
+    @media (min-width: 560px) {
+      .camera-box { height: 220px; border-radius: 16px; font-size: 13px; padding: 12px; }
+    }
+    .camera-box video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+    .camera-placeholder {
+      position: relative;
+      z-index: 1;
+      line-height: 1.6;
+    }
+
+    /* Bottom Section: Full-Width Clear Purple & White Chat */
+    .chat-card {
+      background: #FFFFFF;
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 22px rgba(91, 31, 142, 0.08);
+    }
+    .chat-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--violet-tint);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chat-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 220px;
+      max-height: 360px;
+    }
+    .empty-chat {
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 18px;
+    }
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 84%;
+    }
+    .msg-row.deaf { align-self: flex-start; align-items: flex-start; }
+    .msg-row.officer { align-self: flex-end; align-items: flex-end; }
+    .msg-sender-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .msg-bubble {
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .msg-row.deaf .msg-bubble {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-row.officer .msg-bubble {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+      border-bottom-left-radius: 4px;
+    }
+    .sign-desc {
+      display: block;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed #C4B5FD;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.45;
+    }
+    .msg-row.deaf .sign-desc {
+      border-top-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .msg-retry-btn {
+      border: none;
+      background: #FEE2E2;
+      color: var(--danger);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quick-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+    .quick-chip {
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .quick-chip:hover { background: var(--violet-soft); }
+    .quick-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+    .composer {
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      border-top: 1.5px solid var(--violet-tint);
+      background: #FFFFFF;
+    }
+    .composer input {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 1.5px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 15px;
+      outline: none;
+    }
+    .composer input:focus { box-shadow: 0 0 0 3px rgba(91, 31, 142, 0.14); }
+    .send-btn {
+      min-width: 84px;
+      min-height: 48px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="top-info">
+      <div class="brand-row">
+        <span class="brand-title">تواصل | TAWASOL</span>
+        <span class="role-badge">العميل الأصم (DEAF_CLIENT)</span>
+        <span class="status-pill" id="statusPill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">جاري تهيئة الغرفة...</span>
+        </span>
+      </div>
+      <div class="officer-meta" id="officerMeta">غرفة: — • الموظف: في انتظار التحقق</div>
+    </div>
+    <button type="button" class="end-btn" id="endSessionBtn" disabled>مغادرة</button>
+  </header>
+
+  <div id="alertBanner" class="alert-banner hidden">
+    <span id="alertText"></span>
+    <button type="button" id="retryConnectBtn" class="retry-link-btn hidden">إعادة الاتصال</button>
+  </div>
+
+  <section id="manualJoinCard" class="manual-card hidden">
+    <strong style="color:var(--primary);">امسح رمز QR للاتصال المباشر</strong>
+    <span style="font-size:13px;color:var(--muted);line-height:1.55;">
+      تتم مزامنة المحادثة عبر QR Code مباشرة بدون تسجيل دخول أو إدخال أكواد. وجّه الكاميرا لرمز QR على جهاز الموظف.
+    </span>
+    <video id="qrScanVideo" class="hidden" autoplay playsinline muted style="width:100%;max-height:220px;border-radius:14px;background:#000;object-fit:cover;"></video>
+    <div id="qrScanHint" style="font-size:12px;font-weight:700;color:var(--primary);"></div>
+    <button type="button" id="startQrScanBtn" class="primary-btn">مسح QR بالكاميرا الآن</button>
+  </section>
+
+  <div class="main-stack">
+    <!-- Top Row: Live Sign Camera beside Interactive Presenter Frame -->
+    <div class="top-stage-grid">
+      <!-- 1. Live Camera for Immediate Sign Translation -->
+      <section class="card" id="cameraCard">
+        <div class="section-header">
+          <span class="section-title">كاميرا الإشارة الحية</span>
+          <div class="camera-actions">
+            <button type="button" id="toggleCameraBtn" class="secondary-btn">تشغيل الكاميرا</button>
+            <button type="button" id="switchCameraBtn" class="secondary-btn hidden">تبديل الكاميرا</button>
+          </div>
+        </div>
+        <div class="camera-box">
+          <video id="cameraVideo" class="hidden" autoplay playsinline muted></video>
+          <div id="cameraPlaceholder" class="camera-placeholder">
+            اضغط «تشغيل الكاميرا» لالتقاط لغة الإشارة وإرسال الترجمة فوراً للموظف.
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;">
+            <input type="checkbox" id="autoSendCameraSignCheckbox" checked />
+            إرسال الترجمة فوراً للموظف
+          </label>
+          <button type="button" id="toggleVisionKeyBtn" style="border:none;background:transparent;color:var(--primary);font-size:12px;font-weight:800;cursor:pointer;padding:6px;">
+            مفتاح التحليل الذكي (اختياري)
+          </button>
+        </div>
+        <div id="visionKeyPanel" class="hidden" style="display:flex;gap:8px;align-items:center;">
+          <input id="browserGeminiKeyInput" type="password" placeholder="أدخل مفتاح Gemini Vision الخاص بك (يُحفظ بالمتصفح فقط)" style="flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--border);padding:8px 12px;font-size:12px;" />
+          <button type="button" id="saveVisionKeyBtn" class="secondary-btn" style="min-height:44px;">حفظ</button>
+        </div>
+        <button type="button" id="translateSignBtn" class="primary-btn" disabled>
+          التقاط الإشارة وإرسال الترجمة فوراً
+        </button>
+        <div id="cameraSignStatus" class="hidden" style="background:var(--violet-soft);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;font-weight:700;color:var(--primary-dark);line-height:1.5;"></div>
+      </section>
+
+      <!-- 2. Interactive Interpreter (/assets/presenter_welcome.png + signGesture) -->
+      <section class="card" id="presenterCard">
+        <div class="section-header">
+          <span class="section-title">المترجم التفاعلي للإشارة</span>
+          <span class="section-pill" id="presenterStatePill">في انتظار رسالة الموظف</span>
+        </div>
+        <div class="presenter-frame" id="presenterFrame">
+          <span id="presenterMotionBadge" class="presenter-motion-badge hidden">يتفاعل بالإشارة الآن</span>
+          <img
+            id="presenterImg"
+            src="data:image/jpeg;base64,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"
+            alt="المترجم التفاعلي الرسمي في تواصل"
+          />
+        </div>
+        <div class="stage-sub" id="stageSub">
+          يتفاعل إطار المترجم تلقائياً عند وصول أي رسالة من الموظف مع عرض حركة الإشارة (`signGesture`).
+        </div>
+        <div id="incomingSignBox" class="incoming-sign-box hidden">
+          <div class="incoming-sign-header">
+            <div class="incoming-sign-word" id="incomingSignWord"></div>
+            <button type="button" id="replayMotionBtn" class="replay-motion-btn">إعادة الحركة</button>
+          </div>
+          <div class="incoming-sign-gesture" id="incomingSignNote"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Row: Clear Purple & White Written Chat -->
+    <section class="chat-card" id="chatCard">
+      <div class="chat-header-bar">
+        <span class="section-title">الشات الكتابي المباشر (تواصل)</span>
+        <span class="section-pill">مزامنة فورية بالبنفسجي والأبيض</span>
+      </div>
+      <main class="chat-panel" id="chatPanel">
+        <div class="empty-chat" id="emptyChatMsg">بانتظار بدء المحادثة مع الموظف...</div>
+      </main>
+
+      <div class="quick-strip">
+        <button type="button" class="quick-chip" data-phrase="لو سمحت عايز أستفسر عن الرصيد" disabled>استفسار عن الرصيد</button>
+        <button type="button" class="quick-chip" data-phrase="أهلاً بحضرتك، أنا أصم ولو سمحت محتاج مساعدة" disabled>أنا أصم، محتاج مساعدة</button>
+        <button type="button" class="quick-chip" data-phrase="لو سمحت عايز أجدد الباقة بتاعتي" disabled>تجديد الباقة</button>
+        <button type="button" class="quick-chip" data-phrase="لو سمحت عايز أشحن رصيد" disabled>شحن رصيد</button>
+        <button type="button" class="quick-chip" data-phrase="لو سمحت عايز أدفع الفاتورة" disabled>دفع الفاتورة</button>
+        <button type="button" class="quick-chip" data-phrase="لو سمحت عندي استفسار بخصوص النت المنزلي والواي فاي" disabled>النت المنزلي والواي فاي</button>
+        <button type="button" class="quick-chip" data-phrase="متشكر جداً لحضرتك" disabled>شكراً</button>
+      </div>
+
+      <footer class="composer">
+        <input id="messageInput" type="text" placeholder="اكتب رسالتك للموظف..." disabled />
+        <button type="button" id="sendBtn" class="send-btn" disabled>إرسال</button>
+      </footer>
+    </section>
+  </div>
+</div>
+
+<!-- Inline TawasolJoinCore (mirrors public/join/join-core.js 100% for standalone emergency fallback) -->
+<script>
+(function (root) {
+  "use strict";
+
+  var VALID_ROOM_ID_RE = /^[a-zA-Z0-9_-]{3,64}$/;
+  var FORCED_CLIENT_ROLE = "DEAF_CLIENT";
+
+  var SHA256_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  function rightRotate(value, amount) {
+    return (value >>> amount) | (value << (32 - amount));
+  }
+
+  function utf8ToBytes(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(str);
+    }
+    var utf8 = unescape(encodeURIComponent(String(str || "")));
+    var out = new Uint8Array(utf8.length);
+    for (var i = 0; i < utf8.length; i++) {
+      out[i] = utf8.charCodeAt(i);
+    }
+    return out;
+  }
+
+  function sha256HexSync(input) {
+    var bytes = utf8ToBytes(String(input || ""));
+    var bitLen = bytes.length * 8;
+    var paddedLen = (((bytes.length + 9 + 63) / 64) | 0) * 64;
+    var padded = new Uint8Array(paddedLen);
+    padded.set(bytes);
+    padded[bytes.length] = 0x80;
+    var hi = Math.floor(bitLen / 0x100000000);
+    var lo = bitLen >>> 0;
+    padded[paddedLen - 8] = (hi >>> 24) & 0xff;
+    padded[paddedLen - 7] = (hi >>> 16) & 0xff;
+    padded[paddedLen - 6] = (hi >>> 8) & 0xff;
+    padded[paddedLen - 5] = hi & 0xff;
+    padded[paddedLen - 4] = (lo >>> 24) & 0xff;
+    padded[paddedLen - 3] = (lo >>> 16) & 0xff;
+    padded[paddedLen - 2] = (lo >>> 8) & 0xff;
+    padded[paddedLen - 1] = lo & 0xff;
+
+    var h = [
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ];
+    var w = new Int32Array(64);
+
+    for (var offset = 0; offset < paddedLen; offset += 64) {
+      for (var i = 0; i < 16; i++) {
+        var idx = offset + i * 4;
+        w[i] = (padded[idx] << 24) | (padded[idx + 1] << 16) | (padded[idx + 2] << 8) | padded[idx + 3];
+      }
+      for (var i = 16; i < 64; i++) {
+        var s0 = rightRotate(w[i - 15], 7) ^ rightRotate(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        var s1 = rightRotate(w[i - 2], 17) ^ rightRotate(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+
+      var a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+      for (var i = 0; i < 64; i++) {
+        var S1 = rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var temp1 = (hh + S1 + ch + SHA256_K[i] + w[i]) | 0;
+        var S0 = rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var temp2 = (S0 + maj) | 0;
+
+        hh = g;
+        g = f;
+        f = e;
+        e = (d + temp1) | 0;
+        d = c;
+        c = b;
+        b = a;
+        a = (temp1 + temp2) | 0;
+      }
+
+      h[0] = (h[0] + a) | 0;
+      h[1] = (h[1] + b) | 0;
+      h[2] = (h[2] + c) | 0;
+      h[3] = (h[3] + d) | 0;
+      h[4] = (h[4] + e) | 0;
+      h[5] = (h[5] + f) | 0;
+      h[6] = (h[6] + g) | 0;
+      h[7] = (h[7] + hh) | 0;
+    }
+
+    var hex = "";
+    for (var j = 0; j < h.length; j++) {
+      hex += ((h[j] >>> 0).toString(16)).padStart(8, "0");
+    }
+    return hex;
+  }
+
+  function extractQueryMap(rawQuery) {
+    var map = Object.create(null);
+    if (!rawQuery) return map;
+    var query = String(rawQuery).replace(/^[?#]+/, "");
+    var params = new URLSearchParams(query);
+    params.forEach(function (val, key) {
+      var lower = String(key || "").trim().toLowerCase();
+      if (lower && !(lower in map)) {
+        map[lower] = String(val || "").trim();
+      }
+    });
+    return map;
+  }
+
+  function parseJoinUrlParams(searchStr, pathStr, hashStr) {
+    var rawSearch = typeof searchStr === "string" ? searchStr.trim() : "";
+    var rawPath = typeof pathStr === "string" ? pathStr.trim() : "";
+    var rawHash = typeof hashStr === "string" ? hashStr.trim() : "";
+
+    if (/^(https?:|tawasol:)/i.test(rawSearch)) {
+      try {
+        var parsedUrl = new URL(rawSearch);
+        rawPath = parsedUrl.pathname || rawPath;
+        rawHash = parsedUrl.hash || rawHash;
+        rawSearch = parsedUrl.search || "";
+      } catch (_e) {
+        var qIdx = rawSearch.indexOf("?");
+        if (qIdx >= 0) {
+          rawSearch = rawSearch.slice(qIdx);
+        }
+      }
+    }
+
+    var searchMap = extractQueryMap(rawSearch);
+    var hashQuery = "";
+    if (rawHash) {
+      var hashQIdx = rawHash.indexOf("?");
+      hashQuery = hashQIdx >= 0 ? rawHash.slice(hashQIdx + 1) : rawHash.replace(/^#/, "");
+    }
+    var hashMap = hashQuery.indexOf("=") >= 0 ? extractQueryMap(hashQuery) : Object.create(null);
+
+    function pickParam(keys) {
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        if (searchMap[k]) return searchMap[k];
+        if (hashMap[k]) return hashMap[k];
+      }
+      return "";
+    }
+
+    var roomId = pickParam(["room", "roomid", "session", "sessionid", "id"]);
+    var token = pickParam(["roomtoken", "roomkey", "key", "token"]);
+    var directChannelKey = pickParam(["channelkey"]);
+    var apiKey = pickParam(["apikey"]);
+    var projectId = pickParam(["projectid"]);
+    var dbName = pickParam(["db", "database"]);
+    var requestedRole = pickParam(["role"]);
+
+    if (!roomId && rawPath) {
+      var segs = rawPath.split("/").filter(Boolean);
+      if (segs.length >= 2 && segs[0].toLowerCase() === "join") {
+        var candidate = segs[1];
+        if (candidate && candidate.toLowerCase() !== "index.html" && VALID_ROOM_ID_RE.test(candidate)) {
+          roomId = candidate;
+        }
+      }
+    }
+
+    if (roomId && roomId.indexOf(":") > 0) {
+      var colonParts = roomId.split(":");
+      if (colonParts.length === 2 && colonParts[0].indexOf("TWS-") === 0) {
+        roomId = colonParts[0].trim();
+        if (!token) token = colonParts[1].trim();
+      }
+    }
+
+    var hasValidRoomId = VALID_ROOM_ID_RE.test(roomId);
+    var hasValidToken = token.length >= 16;
+    var hasValidDirectChannelKey = /^[0-9a-f]{64}$/i.test(directChannelKey);
+    var isComplete = hasValidRoomId && (hasValidToken || hasValidDirectChannelKey);
+
+    var missingReasonAr = "";
+    if (!roomId) {
+      missingReasonAr = "رابط QR غير مكتمل: معرّف الغرفة (room) مفقود.";
+    } else if (!hasValidRoomId) {
+      missingReasonAr = "صيغة معرّف الغرفة في الرابط غير صالحة.";
+    } else if (!token && !directChannelKey) {
+      missingReasonAr = "رابط QR غير مكتمل: رمز الأمان (token أو key) مفقود.";
+    } else if (!hasValidToken && !hasValidDirectChannelKey) {
+      missingReasonAr = "رمز الأمان (RoomToken) أقصر من الحد المطلوب — اطلب رمز QR جديداً من الموظف.";
+    }
+
+    return {
+      roomId: roomId,
+      token: token,
+      directChannelKey: hasValidDirectChannelKey ? directChannelKey.toLowerCase() : "",
+      apiKey: /^[a-zA-Z0-9_-]{20,100}$/.test(apiKey) ? apiKey : "",
+      projectId: /^[a-z0-9-]{4,64}$/.test(projectId) ? projectId : "",
+      db: /^[a-zA-Z0-9_-]{4,100}$/.test(dbName) ? dbName : "",
+      role: FORCED_CLIENT_ROLE,
+      tamperedRoleRequested: requestedRole !== "" && requestedRole.toUpperCase() !== FORCED_CLIENT_ROLE,
+      isComplete: isComplete,
+      missingReasonAr: missingReasonAr
+    };
+  }
+
+  function validateRoomSnapshot(meta, clientId, nowMs) {
+    var now = typeof nowMs === "number" ? nowMs : Date.now();
+    if (!meta || typeof meta !== "object") {
+      return {
+        ok: false,
+        code: "ROOM_NOT_FOUND",
+        reasonAr: "الغرفة غير موجودة أو رابط QR غير صالح — اطلب من الموظف إنشاء غرفة جديدة."
+      };
+    }
+
+    var status = String(meta.roomStatus || meta.status || "").toUpperCase();
+    if (status === "CLOSED") {
+      return {
+        ok: false,
+        code: "ROOM_CLOSED",
+        reasonAr: "تم إغلاق غرفة المحادثة من قبل الموظف ولا يمكن إعادة فتحها."
+      };
+    }
+    if (status === "EXPIRED") {
+      return {
+        ok: false,
+        code: "ROOM_EXPIRED",
+        reasonAr: "انتهت صلاحية غرفة المحادثة — اطلب من الموظف رمز QR جديداً."
+      };
+    }
+
+    var expiresAt = Number(meta.expiresAtMillis || meta.expiresAt || 0);
+    if (expiresAt > 0 && now > expiresAt) {
+      return {
+        ok: false,
+        code: "ROOM_EXPIRED",
+        reasonAr: "انتهت صلاحية رابط الغرفة — اطلب من الموظف تجديد رمز QR."
+      };
+    }
+
+    var existingClientId = (meta.clientId || "").trim();
+    if (existingClientId && clientId && existingClientId !== clientId && meta.clientConnected === true) {
+      return {
+        ok: false,
+        code: "ROOM_FULL",
+        reasonAr: "الغرفة ممتلئة حالياً ومتصلة بجهاز عميل آخر (السعة: موظف واحد + عميل واحد)."
+      };
+    }
+
+    return {
+      ok: true,
+      code: "VALID",
+      roomStatus: status || "WAITING",
+      officerName: (meta.employeeName || meta.officerName || "موظف خدمة العملاء").trim()
+    };
+  }
+
+  function shouldAcceptIncomingMessage(msg, activeRoomId, seenIdsSet) {
+    if (!msg || typeof msg !== "object") return false;
+    var msgId = String(msg.messageId || msg.id || "").trim();
+    var msgRoomId = String(msg.roomId || msg.sessionId || activeRoomId || "").trim();
+    var text = String(msg.messageText || msg.text || msg.message || "").trim();
+    if (!msgId || !text) return false;
+    if (activeRoomId && msgRoomId && msgRoomId !== activeRoomId) return false;
+    if (seenIdsSet && seenIdsSet.has(msgId)) return false;
+    return true;
+  }
+
+  function normalizeSenderRole(rawRole) {
+    var upper = String(rawRole || "").trim().toUpperCase();
+    if (upper === "EMPLOYEE" || upper === "OFFICER_MODE" || upper === "OFFICER") {
+      return "EMPLOYEE";
+    }
+    return "DEAF_CLIENT";
+  }
+
+  function isOfficerRole(rawRole) {
+    return normalizeSenderRole(rawRole) === "EMPLOYEE";
+  }
+
+  function buildFirestoreChannelMessagePayload(input) {
+    var src = input || {};
+    var text = String(src.messageText || "").trim().slice(0, 2000);
+    var payload = {
+      messageId: String(src.messageId || "").trim(),
+      roomId: String(src.roomId || "").trim(),
+      senderUid: String(src.senderUid || "").trim(),
+      senderRole: normalizeSenderRole(src.senderRole || "DEAF_CLIENT"),
+      messageText: text,
+      deliveryState: String(src.deliveryState || "SENT").trim(),
+      messageType: String(src.messageType || "TEXT").trim(),
+      translationState: String(src.translationState || "TEXT_ONLY").trim(),
+      createdAtMs: typeof src.createdAtMs === "number" && src.createdAtMs > 0 ? src.createdAtMs : Date.now()
+    };
+    var gesture = String(src.signGesture || "").trim().slice(0, 500);
+    if (gesture) {
+      payload.signGesture = gesture;
+    }
+    return payload;
+  }
+
+  function extractTimestampMs(raw) {
+    if (!raw || typeof raw !== "object") return Date.now();
+    if (typeof raw.createdAtMs === "number" && raw.createdAtMs > 0) return raw.createdAtMs;
+    if (typeof raw.timestamp === "number" && raw.timestamp > 0) return raw.timestamp;
+    if (raw.createdAt && typeof raw.createdAt.toMillis === "function") {
+      return raw.createdAt.toMillis();
+    }
+    if (raw.timestamp && typeof raw.timestamp.toMillis === "function") {
+      return raw.timestamp.toMillis();
+    }
+    return Date.now();
+  }
+
+  function resolveSignGestureDisplay(msg) {
+    if (!msg || typeof msg !== "object") return "";
+    var direct = String(msg.signGesture || msg.signDescription || msg.gesture || "").trim();
+    if (direct) return direct;
+
+    var role = normalizeSenderRole(msg.senderRole || msg.sender || msg.role);
+    var translationState = String(msg.translationState || "").trim().toUpperCase();
+    var messageType = String(msg.messageType || "").trim().toUpperCase();
+
+    if (role === "EMPLOYEE") {
+      if (translationState === "VERIFIED_FULL") {
+        return "إشارة معتمدة من قاموس تواصل مطابقة للنص";
+      }
+      if (translationState === "PARTIAL_MISSING_SIGNS") {
+        return "ترجمة إشارة جزئية — يُعرض النص الكامل للوضوح";
+      }
+      if (messageType === "SIGN_TRANSLATED") {
+        return "رسالة مترجمة بلغة الإشارة";
+      }
+      if (messageType === "QUICK_SIGN") {
+        return "إشارة سريعة معتمدة";
+      }
+    } else if (messageType === "QUICK_SIGN") {
+      return "إشارة سريعة من العميل الأصم";
+    }
+    return "";
+  }
+
+  function buildChannelInput(roomId, roomToken) {
+    return String(roomId || "").trim() + ":" + String(roomToken || "").trim() + ":channel";
+  }
+
+  async function deriveChannelKey(roomId, roomToken, directChannelKey) {
+    var cleanDirect = String(directChannelKey || "").trim();
+    if (/^[0-9a-f]{64}$/i.test(cleanDirect)) {
+      return cleanDirect.toLowerCase();
+    }
+    var cleanToken = String(roomToken || "").trim();
+    if (/^[0-9a-f]{64}$/i.test(cleanToken)) {
+      return cleanToken.toLowerCase();
+    }
+    var input = buildChannelInput(roomId, roomToken);
+    if (typeof crypto !== "undefined" && crypto.subtle && typeof crypto.subtle.digest === "function") {
+      var bytes = utf8ToBytes(input);
+      var buf = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(buf))
+        .map(function (b) { return b.toString(16).padStart(2, "0"); })
+        .join("");
+    }
+    return sha256HexSync(input);
+  }
+
+  function normalizeArabicClientText(input) {
+    return String(input || "")
+      .trim()
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي")
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  }
+
+  function toEgyptianColloquialClientPhrase(rawLabelOrPhrase) {
+    var trimmed = String(rawLabelOrPhrase || "").trim();
+    if (!trimmed) return "";
+    var norm = normalizeArabicClientText(trimmed);
+    if (!norm) return "";
+
+    var indicators = ["لو سمحت", "عايز", "عاوز", "ممكن", "محتاج", "عندي", "اتفضل", "متشكر", "بتاع", "النت"];
+    var words = norm.split(" ").filter(Boolean);
+    for (var i = 0; i < indicators.length; i++) {
+      if (words.length >= 4 && norm.indexOf(normalizeArabicClientText(indicators[i])) !== -1) {
+        return trimmed;
+      }
+    }
+
+    if ((norm.indexOf("استفسار") !== -1 || norm.indexOf("كم") !== -1) && norm.indexOf("رصيد") !== -1) {
+      return "لو سمحت عايز أستفسر عن الرصيد";
+    }
+    if (norm.indexOf("شحن") !== -1 || norm.indexOf("كارت") !== -1) {
+      return "لو سمحت عايز أشحن رصيد";
+    }
+    if (norm.indexOf("رصيد") !== -1) {
+      return "لو سمحت عايز أستفسر عن الرصيد";
+    }
+    if (norm.indexOf("تجديد") !== -1 || norm.indexOf("جدد") !== -1) {
+      return "لو سمحت عايز أجدد الباقة بتاعتي";
+    }
+    if (norm.indexOf("باقه") !== -1 && norm.indexOf("ارضي") === -1) {
+      return "لو سمحت عايز أستفسر عن الباقة";
+    }
+    if (norm.indexOf("فاتوره") !== -1 || norm.indexOf("دفع") !== -1 || norm.indexOf("سداد") !== -1) {
+      return "لو سمحت عايز أدفع الفاتورة";
+    }
+    if (
+      norm.indexOf("واي فاي") !== -1 ||
+      norm.indexOf("wifi") !== -1 ||
+      norm.indexOf("راوتر") !== -1 ||
+      norm.indexOf("انترنت") !== -1 ||
+      norm.indexOf("نت") !== -1 ||
+      norm.indexOf("ارضي") !== -1 ||
+      norm.indexOf("باسورد") !== -1
+    ) {
+      return "لو سمحت عندي استفسار بخصوص النت المنزلي والواي فاي";
+    }
+    if (norm.indexOf("شبكه") !== -1 || norm.indexOf("ارسال") !== -1 || norm.indexOf("ضعف") !== -1 || norm.indexOf("فاصل") !== -1) {
+      return "لو سمحت الشبكة عندي ضعيفة وفيها مشكلة";
+    }
+    if (norm.indexOf("شريحه") !== -1 || norm.indexOf("بدل فاقد") !== -1 || norm.indexOf("سيم") !== -1 || norm.indexOf("خط") !== -1) {
+      return "لو سمحت عايز أطلع شريحة بدل فاقد";
+    }
+    if (norm.indexOf("بطاقه") !== -1 || norm.indexOf("رقم قومي") !== -1 || norm.indexOf("هويه") !== -1) {
+      return "اتفضل دي بيانات بطاقة الرقم القومي";
+    }
+    if (norm.indexOf("تذكره") !== -1 || norm.indexOf("دور") !== -1 || norm.indexOf("انتظار") !== -1) {
+      return "لو سمحت عايز أعرف دوري في التذكرة";
+    }
+    if (norm.indexOf("شكوي") !== -1 || norm.indexOf("مشكله") !== -1) {
+      return "لو سمحت عندي مشكلة وعايز أقدم شكوى";
+    }
+    if (norm.indexOf("اصم") !== -1) {
+      return "أهلاً بحضرتك، أنا أصم ولو سمحت محتاج مساعدة";
+    }
+    if (norm.indexOf("مساعده") !== -1 || norm.indexOf("ساعد") !== -1) {
+      return "لو سمحت محتاج مساعدة";
+    }
+    if (norm.indexOf("السلام عليكم") !== -1 || norm === "سلام" || norm.indexOf("اهلا") !== -1) {
+      return "أهلاً وسهلاً بحضرتك";
+    }
+    if (norm.indexOf("شكر") !== -1 || norm.indexOf("متشكر") !== -1 || norm.indexOf("تسلم") !== -1) {
+      return "متشكر جداً لحضرتك";
+    }
+    return words.length <= 2 ? ("لو سمحت بخصوص " + trimmed) : trimmed;
+  }
+
+  function evaluateFrameLuminance(rgbaBytes) {
+    if (!rgbaBytes || !rgbaBytes.length || rgbaBytes.length < 4) {
+      return { ok: false, avgLuma: 0, reasonAr: "لا توجد بيانات إطار صالحة من الكاميرا." };
+    }
+    var sum = 0;
+    var count = 0;
+    for (var i = 0; i + 3 < rgbaBytes.length; i += 16) {
+      sum += 0.299 * rgbaBytes[i] + 0.587 * rgbaBytes[i + 1] + 0.114 * rgbaBytes[i + 2];
+      count++;
+    }
+    var avg = count > 0 ? (sum / count) : 0;
+    if (avg < 18) {
+      return { ok: false, avgLuma: avg, reasonAr: "الإضاءة منخفضة جداً أو العدسة مغطاة — يرجى تحسين الإضاءة." };
+    }
+    if (avg > 248) {
+      return { ok: false, avgLuma: avg, reasonAr: "الإضاءة ساطعة جداً — يرجى الابتعاد عن الضوء المباشر." };
+    }
+    return { ok: true, avgLuma: avg, reasonAr: "" };
+  }
+
+  root.TawasolJoinCore = {
+    FORCED_CLIENT_ROLE: FORCED_CLIENT_ROLE,
+    parseJoinUrlParams: parseJoinUrlParams,
+    validateRoomSnapshot: validateRoomSnapshot,
+    shouldAcceptIncomingMessage: shouldAcceptIncomingMessage,
+    normalizeSenderRole: normalizeSenderRole,
+    isOfficerRole: isOfficerRole,
+    buildFirestoreChannelMessagePayload: buildFirestoreChannelMessagePayload,
+    extractTimestampMs: extractTimestampMs,
+    resolveSignGestureDisplay: resolveSignGestureDisplay,
+    buildChannelInput: buildChannelInput,
+    sha256HexSync: sha256HexSync,
+    deriveChannelKey: deriveChannelKey,
+    toEgyptianColloquialClientPhrase: toEgyptianColloquialClientPhrase,
+    evaluateFrameLuminance: evaluateFrameLuminance
+  };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    updateDoc,
+    collection,
+    query,
+    orderBy,
+    onSnapshot,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCraspeXyIchuYZdP7XcorXpfbs5nacYws",
+    authDomain: "gen-lang-client-0273610190.firebaseapp.com",
+    projectId: "gen-lang-client-0273610190",
+    storageBucket: "gen-lang-client-0273610190.firebasestorage.app",
+    messagingSenderId: "550635298275",
+    appId: "1:550635298275:web:tawasolwebjoinportal"
+  };
+  const FIRESTORE_DATABASE_ID = "ai-studio-android-f003823f-bb71-459b-995a-121eac0d90fc";
+
+  const Core = window.TawasolJoinCore;
+  if (!Core) {
+    const el = document.getElementById("alertBanner");
+    const txt = document.getElementById("alertText");
+    if (el && txt) {
+      txt.textContent = "تعذر تحميل وحدة التحقق الأساسية للصفحة — أعد تحديث الصفحة.";
+      el.className = "alert-banner alert-error";
+    }
+    throw new Error("TawasolJoinCore failed to load");
+  }
+
+  const STATE_LABELS = {
+    CONNECTING: "جاري التحقق من الغرفة والرمز...",
+    CONNECTED: "متصل ومزامن لحظياً (Firestore)",
+    RECONNECTING: "انقطع الاتصال — جاري إعادة المحاولة...",
+    FAILED: "تعذر الدخول للغرفة",
+    EXPIRED: "انتهت صلاحية الغرفة",
+    DISCONNECTED: "تم فصل الاتصال",
+    CLOSED: "تم إغلاق الغرفة"
+  };
+  const DELIVERY_LABELS = {
+    PENDING: "في قائمة الانتظار",
+    SENDING: "جاري الإرسال...",
+    SENT: "تم الإرسال",
+    DELIVERED: "تم التسليم",
+    FAILED: "فشل الإرسال"
+  };
+
+  const statusDot = document.getElementById("statusDot");
+  const statusText = document.getElementById("statusText");
+  const officerMeta = document.getElementById("officerMeta");
+  const alertBanner = document.getElementById("alertBanner");
+  const alertText = document.getElementById("alertText");
+  const retryConnectBtn = document.getElementById("retryConnectBtn");
+  const manualJoinCard = document.getElementById("manualJoinCard");
+  const startQrScanBtn = document.getElementById("startQrScanBtn");
+  const qrScanVideo = document.getElementById("qrScanVideo");
+  const qrScanHint = document.getElementById("qrScanHint");
+  const endSessionBtn = document.getElementById("endSessionBtn");
+  const chatPanel = document.getElementById("chatPanel");
+  const emptyChatMsg = document.getElementById("emptyChatMsg");
+  const presenterFrame = document.getElementById("presenterFrame");
+  const presenterMotionBadge = document.getElementById("presenterMotionBadge");
+  const presenterStatePill = document.getElementById("presenterStatePill");
+  const replayMotionBtn = document.getElementById("replayMotionBtn");
+  const incomingSignBox = document.getElementById("incomingSignBox");
+  const incomingSignWord = document.getElementById("incomingSignWord");
+  const incomingSignNote = document.getElementById("incomingSignNote");
+  const messageInput = document.getElementById("messageInput");
+  const sendBtn = document.getElementById("sendBtn");
+  const quickChips = Array.from(document.querySelectorAll(".quick-chip"));
+
+  const cameraVideo = document.getElementById("cameraVideo");
+  const cameraPlaceholder = document.getElementById("cameraPlaceholder");
+  const toggleCameraBtn = document.getElementById("toggleCameraBtn");
+  const switchCameraBtn = document.getElementById("switchCameraBtn");
+  const translateSignBtn = document.getElementById("translateSignBtn");
+  const autoSendCameraSignCheckbox = document.getElementById("autoSendCameraSignCheckbox");
+  const cameraSignStatus = document.getElementById("cameraSignStatus");
+  const toggleVisionKeyBtn = document.getElementById("toggleVisionKeyBtn");
+  const visionKeyPanel = document.getElementById("visionKeyPanel");
+  const browserGeminiKeyInput = document.getElementById("browserGeminiKeyInput");
+  const saveVisionKeyBtn = document.getElementById("saveVisionKeyBtn");
+
+  let app = null;
+  let db = null;
+  let activeParams = Core.parseJoinUrlParams(
+    window.location.search,
+    window.location.pathname,
+    window.location.hash
+  );
+  let channelKey = "";
+  let unsubMeta = null;
+  let unsubMessages = null;
+  let isConnected = false;
+  let isRoomClosed = false;
+  let activeStream = null;
+  let qrScanStream = null;
+  let qrScanTimer = null;
+  let presenterAnimTimer = null;
+  let currentFacingMode = "user";
+
+  const messagesById = new Map();
+  const seenMessageIds = new Set();
+  const outbox = [];
+
+  function triggerPresenterReaction(gestureText) {
+    if (presenterAnimTimer) {
+      clearTimeout(presenterAnimTimer);
+      presenterAnimTimer = null;
+    }
+    presenterFrame.classList.remove("signing-active");
+    void presenterFrame.offsetWidth;
+    presenterFrame.classList.add("signing-active");
+    presenterMotionBadge.classList.remove("hidden");
+    presenterStatePill.textContent = gestureText ? "يعرض الإشارة الواردة" : "رسالة جديدة من الموظف";
+    presenterAnimTimer = setTimeout(() => {
+      presenterFrame.classList.remove("signing-active");
+      presenterMotionBadge.classList.add("hidden");
+      presenterStatePill.textContent = "جاهز للترجمة التفاعلية";
+    }, 3600);
+  }
+
+  replayMotionBtn.addEventListener("click", () => {
+    triggerPresenterReaction(incomingSignNote.textContent || "");
+  });
+
+  function getOrCreateClientId(roomId) {
+    const storageKey = "tawasol_client_" + (roomId || "default");
+    try {
+      let existing = sessionStorage.getItem(storageKey);
+      if (existing && /^[a-zA-Z0-9_-]{8,64}$/.test(existing)) return existing;
+      existing = "web_" + uuid().replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24);
+      sessionStorage.setItem(storageKey, existing);
+      return existing;
+    } catch (_e) {
+      return "web_" + Date.now();
+    }
+  }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "id_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+  }
+
+  function setStatus(key, custom) {
+    statusText.textContent = custom || STATE_LABELS[key] || key;
+    statusDot.classList.remove("connected", "failed");
+    if (key === "CONNECTED") statusDot.classList.add("connected");
+    if (key === "FAILED" || key === "EXPIRED" || key === "CLOSED" || key === "DISCONNECTED") {
+      statusDot.classList.add("failed");
+    }
+  }
+
+  function setUiEnabled(enabled) {
+    messageInput.disabled = !enabled;
+    sendBtn.disabled = !enabled;
+    endSessionBtn.disabled = !enabled;
+    quickChips.forEach((b) => { b.disabled = !enabled; });
+  }
+
+  function showAlert(text, variant = "error", showRetry = false) {
+    alertText.textContent = text;
+    alertBanner.className = "alert-banner alert-" + variant;
+    retryConnectBtn.classList.toggle("hidden", !showRetry);
+  }
+
+  function hideAlert() {
+    alertBanner.classList.add("hidden");
+  }
+
+  function initFirebaseIfNeeded() {
+    if (!db) {
+      const injected = (typeof window !== "undefined" && window.__FIREBASE_CONFIG__) || {};
+      const targetProjectId = (activeParams && activeParams.projectId) || injected.projectId || FIREBASE_CONFIG.projectId;
+      const runtimeConfig = {
+        ...FIREBASE_CONFIG,
+        ...injected,
+        apiKey: (activeParams && activeParams.apiKey) || injected.apiKey || FIREBASE_CONFIG.apiKey,
+        projectId: targetProjectId,
+        authDomain: injected.authDomain || `${targetProjectId}.firebaseapp.com`,
+        storageBucket: injected.storageBucket || `${targetProjectId}.firebasestorage.app`
+      };
+      const targetDbId = (activeParams && activeParams.db) || FIRESTORE_DATABASE_ID;
+      app = initializeApp(runtimeConfig);
+      db = getFirestore(app, targetDbId);
+    }
+  }
+
+  function cleanupListeners() {
+    if (unsubMeta) { unsubMeta(); unsubMeta = null; }
+    if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+  }
+
+  function mapFirestoreJoinError(err) {
+    const code = err && err.code ? String(err.code).toLowerCase() : "";
+    if (code.includes("permission-denied")) {
+      return "تعذر التحقق من الغرفة على Cloud Firestore: رمز الأمان (RoomToken) غير مطابق أو الغرفة غير موجودة أو تم إغلاقها أو انتهت صلاحيتها.";
+    }
+    if (code.includes("not-found")) {
+      return "الغرفة غير موجودة على Cloud Firestore — تأكد من مسح أحدث رمز QR من جهاز الموظف.";
+    }
+    if (code.includes("unavailable") || code.includes("deadline-exceeded")) {
+      return "تعذر الوصول إلى خادم Cloud Firestore حالياً — تحقق من اتصال الإنترنت وأعد المحاولة.";
+    }
+    if (code.includes("failed-precondition") || code.includes("invalid-argument")) {
+      return "تعذر قراءة بيانات القناة من قاعدة البيانات — يرجى التحقق من رابط الغرفة.";
+    }
+    if (code.includes("unauthenticated")) {
+      return "يتطلب الوصول إلى هذه القناة رمز غرفة صالحاً من الموظف.";
+    }
+    return (err && err.message) ? ("خطأ في المزامنة السحابية: " + err.message) : "حدث خطأ غير متوقع أثناء الاتصال بالغرفة.";
+  }
+
+  async function connectToRoom() {
+    cleanupListeners();
+    isConnected = false;
+    isRoomClosed = false;
+    setUiEnabled(false);
+
+    if (activeParams.tamperedRoleRequested) {
+      showAlert("تم تثبيت الدور على «العميل الأصم» تلقائياً لحماية صلاحيات الموظف.", "info", false);
+    } else {
+      hideAlert();
+    }
+
+    if (!activeParams.isComplete) {
+      setStatus("FAILED", "بانتظار مسح رمز QR");
+      showAlert(
+        activeParams.missingReasonAr || "يرجى مسح رمز QR من جهاز الموظف للدخول الفوري بدون أكواد.",
+        "info",
+        false
+      );
+      manualJoinCard.classList.remove("hidden");
+      return;
+    }
+
+    stopQrScanStream();
+    manualJoinCard.classList.add("hidden");
+    setStatus("CONNECTING");
+    if (!activeStream) {
+      startCamera();
+    }
+
+    const roomId = activeParams.roomId;
+    const roomToken = activeParams.token;
+    const clientId = getOrCreateClientId(roomId);
+
+    try {
+      initFirebaseIfNeeded();
+      channelKey = await Core.deriveChannelKey(roomId, roomToken, activeParams.directChannelKey);
+
+      const metaRef = doc(db, "rooms", roomId, "channels", channelKey, "meta", "room");
+      const metaSnap = await getDoc(metaRef);
+      const check = Core.validateRoomSnapshot(metaSnap.exists() ? metaSnap.data() : null, clientId, Date.now());
+      if (!check.ok) {
+        isRoomClosed = check.code === "ROOM_CLOSED" || check.code === "ROOM_EXPIRED";
+        setStatus(check.code === "ROOM_EXPIRED" ? "EXPIRED" : "FAILED", check.reasonAr);
+        showAlert(check.reasonAr, "error", !isRoomClosed);
+        if (check.code === "ROOM_NOT_FOUND") {
+          manualJoinCard.classList.remove("hidden");
+        }
+        return;
+      }
+
+      officerMeta.textContent = `غرفة: ${roomId} • الموظف: ${check.officerName}`;
+
+      await updateDoc(metaRef, {
+        roomStatus: "CLIENT_CONNECTED",
+        clientId: clientId,
+        clientConnected: true,
+        updatedAt: serverTimestamp()
+      });
+
+      const participantRef = doc(db, "rooms", roomId, "channels", channelKey, "participants", "deaf_client");
+      await setDoc(participantRef, {
+        participantId: "deaf_client",
+        clientId: clientId,
+        role: "DEAF_CLIENT",
+        connected: true,
+        platform: navigator.userAgent.slice(0, 120),
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      const statusEventRef = doc(db, "rooms", roomId, "channels", channelKey, "status", "client_join");
+      await setDoc(statusEventRef, {
+        roomId: roomId,
+        lastEvent: "CLIENT_CONNECTED",
+        actorRole: "DEAF_CLIENT",
+        clientId: clientId,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      isConnected = true;
+      setUiEnabled(true);
+      setStatus("CONNECTED");
+      subscribeRealtime(roomId, clientId);
+      flushOutbox(roomId, clientId);
+      if (!activeStream) {
+        startCamera();
+      }
+    } catch (err) {
+      isConnected = false;
+      setUiEnabled(false);
+      const msg = mapFirestoreJoinError(err);
+      setStatus("FAILED", msg);
+      showAlert(msg, "error", true);
+      manualJoinCard.classList.remove("hidden");
+    }
+  }
+
+  function subscribeRealtime(roomId, clientId) {
+    const metaRef = doc(db, "rooms", roomId, "channels", channelKey, "meta", "room");
+    unsubMeta = onSnapshot(metaRef, (snap) => {
+      if (!snap.exists()) {
+        isRoomClosed = true;
+        isConnected = false;
+        setUiEnabled(false);
+        setStatus("CLOSED", "الغرفة لم تعد متاحة");
+        showAlert("تم إغلاق الغرفة أو انتهت الجلسة.", "warn", false);
+        cleanupListeners();
+        return;
+      }
+      const data = snap.data();
+      const check = Core.validateRoomSnapshot(data, clientId, Date.now());
+      if (!check.ok) {
+        isRoomClosed = true;
+        isConnected = false;
+        setUiEnabled(false);
+        setStatus(check.code === "ROOM_EXPIRED" ? "EXPIRED" : "CLOSED", check.reasonAr);
+        showAlert(check.reasonAr, "warn", false);
+        cleanupListeners();
+        return;
+      }
+      if (data.employeeName) {
+        officerMeta.textContent = `غرفة: ${roomId} • الموظف: ${data.employeeName}`;
+      }
+    }, (err) => {
+      if (!isRoomClosed) {
+        setStatus("RECONNECTING");
+        showAlert(mapFirestoreJoinError(err), "warn", true);
+      }
+    });
+
+    const msgsCol = collection(db, "rooms", roomId, "channels", channelKey, "messages");
+    const msgsQuery = query(msgsCol, orderBy("createdAtMs", "asc"));
+    unsubMessages = onSnapshot(msgsQuery, (snap) => {
+      let changed = false;
+      let latestIncomingOfficerMsg = null;
+      let isNewOfficerArrival = false;
+
+      snap.forEach((docSnap) => {
+        const d = docSnap.data();
+        const msgId = d.messageId || docSnap.id;
+        if (!Core.shouldAcceptIncomingMessage({ ...d, messageId: msgId }, roomId, null)) return;
+
+        const normalizedRole = Core.normalizeSenderRole(d.senderRole || d.sender || d.role);
+        const text = String(d.messageText || d.text || d.message || "").trim();
+        const signDisplay = Core.resolveSignGestureDisplay({
+          ...d,
+          senderRole: normalizedRole
+        });
+
+        const merged = {
+          messageId: msgId,
+          roomId: roomId,
+          senderRole: normalizedRole,
+          messageText: text,
+          signGesture: signDisplay,
+          createdAtMs: Core.extractTimestampMs(d),
+          deliveryState: d.deliveryState || "SENT",
+          messageType: d.messageType || "TEXT",
+          translationState: d.translationState || "TEXT_ONLY"
+        };
+        const prev = messagesById.get(msgId);
+        messagesById.set(msgId, merged);
+        seenMessageIds.add(msgId);
+        changed = true;
+
+        if (Core.isOfficerRole(merged.senderRole)) {
+          if (!prev || prev.messageText !== merged.messageText || prev.signGesture !== merged.signGesture) {
+            isNewOfficerArrival = true;
+          }
+          latestIncomingOfficerMsg = merged;
+          if (merged.deliveryState !== "DELIVERED" && (!prev || prev.deliveryState !== "DELIVERED")) {
+            acknowledgeDelivered(roomId, msgId);
+          }
+        }
+      });
+
+      if (latestIncomingOfficerMsg) {
+        incomingSignBox.classList.remove("hidden");
+        incomingSignWord.textContent = latestIncomingOfficerMsg.messageText;
+        incomingSignNote.textContent = latestIncomingOfficerMsg.signGesture
+          ? `حركة الإشارة (signGesture): ${latestIncomingOfficerMsg.signGesture}`
+          : "رسالة مباشرة من الموظف — تُعرض الكلمات الموثقة بوضوح.";
+        if (isNewOfficerArrival) {
+          triggerPresenterReaction(latestIncomingOfficerMsg.signGesture);
+        }
+      }
+
+      if (changed) renderMessages(roomId, clientId);
+    }, (err) => {
+      if (!isRoomClosed) {
+        setStatus("RECONNECTING", "تعذر مزامنة الرسائل");
+        showAlert(mapFirestoreJoinError(err), "error", true);
+      }
+    });
+  }
+
+  async function acknowledgeDelivered(roomId, msgId) {
+    try {
+      const ref = doc(db, "rooms", roomId, "channels", channelKey, "messages", msgId);
+      await updateDoc(ref, { deliveryState: "DELIVERED" });
+    } catch (_e) {}
+  }
+
+  function renderMessages(roomId, clientId) {
+    const list = Array.from(messagesById.values()).sort((a, b) => a.createdAtMs - b.createdAtMs);
+    emptyChatMsg.classList.toggle("hidden", list.length > 0);
+    chatPanel.querySelectorAll(".msg-row").forEach((el) => el.remove());
+
+    list.forEach((msg) => {
+      const isOfficer = Core.isOfficerRole(msg.senderRole);
+      const row = document.createElement("div");
+      row.className = "msg-row " + (isOfficer ? "officer" : "deaf");
+
+      const senderLabel = document.createElement("span");
+      senderLabel.className = "msg-sender-label";
+      senderLabel.textContent = isOfficer ? "الموظف (OFFICER)" : "أنت (DEAF_CLIENT)";
+      row.appendChild(senderLabel);
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = msg.messageText;
+
+      if (msg.signGesture) {
+        const signSpan = document.createElement("span");
+        signSpan.className = "sign-desc";
+        signSpan.textContent = `حركة الإشارة: ${msg.signGesture}`;
+        bubble.appendChild(signSpan);
+      }
+
+      row.appendChild(bubble);
+
+      const meta = document.createElement("div");
+      meta.className = "msg-meta";
+      const timeStr = new Date(msg.createdAtMs).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      meta.textContent = `${timeStr} • ${DELIVERY_LABELS[msg.deliveryState] || msg.deliveryState}`;
+
+      if (!isOfficer && (msg.deliveryState === "FAILED" || msg.deliveryState === "PENDING")) {
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "msg-retry-btn";
+        retryBtn.textContent = "إعادة الإرسال";
+        retryBtn.onclick = () => transmitMessage(msg, roomId, clientId);
+        meta.appendChild(retryBtn);
+      }
+
+      row.appendChild(meta);
+      chatPanel.appendChild(row);
+    });
+    chatPanel.scrollTop = chatPanel.scrollHeight;
+  }
+
+  async function transmitMessage(msg, roomId, clientId) {
+    msg.deliveryState = "SENDING";
+    messagesById.set(msg.messageId, msg);
+    renderMessages(roomId, clientId);
+    try {
+      const msgRef = doc(db, "rooms", roomId, "channels", channelKey, "messages", msg.messageId);
+      const payload = Core.buildFirestoreChannelMessagePayload({
+        messageId: msg.messageId,
+        roomId: roomId,
+        senderUid: clientId,
+        senderRole: "DEAF_CLIENT",
+        messageText: msg.messageText,
+        deliveryState: "SENT",
+        messageType: msg.messageType || "TEXT",
+        translationState: msg.translationState || "TEXT_ONLY",
+        createdAtMs: msg.createdAtMs,
+        signGesture: msg.signGesture
+      });
+      payload.createdAt = serverTimestamp();
+      await setDoc(msgRef, payload);
+      msg.deliveryState = "SENT";
+      messagesById.set(msg.messageId, msg);
+      renderMessages(roomId, clientId);
+    } catch (err) {
+      msg.deliveryState = "FAILED";
+      messagesById.set(msg.messageId, msg);
+      if (!outbox.some((item) => item.messageId === msg.messageId)) outbox.push(msg);
+      renderMessages(roomId, clientId);
+      showAlert(mapFirestoreJoinError(err), "error", true);
+    }
+  }
+
+  function queueAndSend(text, msgType, signGesture) {
+    const cleaned = (text || "").trim();
+    const roomId = activeParams.roomId;
+    if (!cleaned || !isConnected || isRoomClosed || !roomId) return;
+    const clientId = getOrCreateClientId(roomId);
+    const msg = {
+      messageId: uuid(),
+      roomId: roomId,
+      senderRole: "DEAF_CLIENT",
+      messageText: cleaned,
+      signGesture: signGesture ? String(signGesture).trim() : "",
+      createdAtMs: Date.now(),
+      deliveryState: navigator.onLine ? "SENDING" : "PENDING",
+      messageType: msgType || "TEXT",
+      translationState: (msgType === "QUICK_SIGN" || msgType === "SIGN_TRANSLATED") ? "VERIFIED_FULL" : "TEXT_ONLY"
+    };
+    messagesById.set(msg.messageId, msg);
+    seenMessageIds.add(msg.messageId);
+    renderMessages(roomId, clientId);
+
+    if (!navigator.onLine) {
+      outbox.push(msg);
+      showAlert("أنت غير متصل بالإنترنت الآن — تم حفظ الرسالة لإعادة إرسالها تلقائياً عند عودة الشبكة.", "warn", false);
+    } else {
+      transmitMessage(msg, roomId, clientId);
+    }
+  }
+
+  async function flushOutbox(roomId, clientId) {
+    while (outbox.length > 0 && navigator.onLine && isConnected && !isRoomClosed) {
+      const next = outbox.shift();
+      await transmitMessage(next, roomId, clientId);
+    }
+  }
+
+  function showCameraSignStatus(text, canSendText) {
+    cameraSignStatus.textContent = text;
+    cameraSignStatus.classList.remove("hidden");
+    if (canSendText && isConnected && !isRoomClosed) {
+      const sendManualBtn = document.createElement("button");
+      sendManualBtn.type = "button";
+      sendManualBtn.className = "secondary-btn";
+      sendManualBtn.style.marginTop = "8px";
+      sendManualBtn.style.width = "100%";
+      sendManualBtn.textContent = `إرسال للموظف: «${canSendText}»`;
+      sendManualBtn.onclick = () => {
+        queueAndSend(canSendText, "SIGN_TRANSLATED", canSendText);
+        cameraSignStatus.textContent = `تم إرسال الترجمة بالعامية المصرية: «${canSendText}»`;
+      };
+      cameraSignStatus.appendChild(document.createElement("br"));
+      cameraSignStatus.appendChild(sendManualBtn);
+    }
+  }
+
+  function getSavedBrowserGeminiKey() {
+    try {
+      return (localStorage.getItem("tawasol_web_gemini_key") || "").trim();
+    } catch (_e) {
+      return "";
+    }
+  }
+
+  toggleVisionKeyBtn.addEventListener("click", () => {
+    visionKeyPanel.classList.toggle("hidden");
+    browserGeminiKeyInput.value = getSavedBrowserGeminiKey();
+  });
+
+  saveVisionKeyBtn.addEventListener("click", () => {
+    try {
+      const val = browserGeminiKeyInput.value.trim();
+      if (val) {
+        localStorage.setItem("tawasol_web_gemini_key", val);
+        showCameraSignStatus("تم حفظ مفتاح التحليل الذكي محلياً في المتصفح بنجاح.", "");
+      } else {
+        localStorage.removeItem("tawasol_web_gemini_key");
+        showCameraSignStatus("تم مسح مفتاح التحليل الذكي من المتصفح.", "");
+      }
+      visionKeyPanel.classList.add("hidden");
+    } catch (_e) {}
+  });
+
+  async function captureAndTranslateDeafCameraSign() {
+    if (!activeStream || !cameraVideo.videoWidth || !cameraVideo.videoHeight) {
+      showCameraSignStatus("يرجى تشغيل الكاميرا أولاً ثم توجيه اليد بوضوح أمام العدسة.", "");
+      return;
+    }
+
+    const canvas = document.createElement("canvas");
+    const targetW = Math.min(640, cameraVideo.videoWidth);
+    const targetH = Math.round((cameraVideo.videoHeight / cameraVideo.videoWidth) * targetW);
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(cameraVideo, 0, 0, targetW, targetH);
+
+    const frameData = ctx.getImageData(0, 0, targetW, targetH);
+    const lumaCheck = Core.evaluateFrameLuminance(frameData.data);
+    if (!lumaCheck.ok) {
+      showCameraSignStatus(lumaCheck.reasonAr, "");
+      return;
+    }
+
+    const apiKey = getSavedBrowserGeminiKey();
+    if (!apiKey) {
+      showCameraSignStatus(
+        "الكاميرا جاهزة واللقطة واضحة، لكن الترجمة التلقائية تتطلب إدخال مفتاح Gemini Vision في «مفتاح التحليل الذكي» أو استخدام الأزرار السريعة أسفل الشات.",
+        ""
+      );
+      return;
+    }
+
+    translateSignBtn.disabled = true;
+    showCameraSignStatus("جاري ترجمة الإشارة وإرسالها للموظف...", "");
+
+    try {
+      const base64Jpeg = canvas.toDataURL("image/jpeg", 0.78).split(",")[1];
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        systemInstruction: {
+          parts: [{
+            text: "أنت خبير ترجمة لغة الإشارة المصرية (ESL) لخدمات العملاء في مصر. حلل لقطة الكاميرا بأمانة دون اختلاق. إذا كانت الإشارة واضحة، أخرج JSON فقط فيه حقل translation باللهجة العربية المصرية العامية السليمة والمفهومة مثل: لو سمحت عايز أستفسر عن الرصيد، وحقل confidence من 0 إلى 100. إذا لم تتضح يد أو إشارة اترك translation فارغاً."
+          }]
+        },
+        generationConfig: {
+          temperature: 0.2,
+          responseMimeType: "application/json"
+        },
+        contents: [{
+          parts: [
+            { text: "ترجم إشارة العميل الأصم إلى العامية المصرية السليمة بصيغة JSON فقط: {\"translation\":\"\",\"confidence\":0}" },
+            { inlineData: { mimeType: "image/jpeg", data: base64Jpeg } }
+          ]
+        }]
+      };
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        showCameraSignStatus(`تعذر التحليل الذكي (${res.status}) — تأكد من صلاحية المفتاح أو استخدم الأزرار السريعة.`, "");
+        return;
+      }
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleanedJson = rawText.trim().replace(/^```json\s*/i, "").replace(/^```/, "").replace(/```$/, "").trim();
+      const parsed = JSON.parse(cleanedJson);
+      const rawTranslation = String(parsed.translation || "").trim();
+      const confidence = Number(parsed.confidence || 0);
+
+      if (!rawTranslation || confidence < 65) {
+        showCameraSignStatus("لم تتضح إشارة يد محددة بثقة كافية — وجّه اليد بوضوح وحاول مجدداً.", "");
+        return;
+      }
+
+      const egyptianColloquial = Core.toEgyptianColloquialClientPhrase(rawTranslation);
+      if (autoSendCameraSignCheckbox.checked && isConnected && !isRoomClosed) {
+        queueAndSend(egyptianColloquial, "SIGN_TRANSLATED", egyptianColloquial);
+        showCameraSignStatus(`تمت الترجمة وإرسالها فوراً للموظف: «${egyptianColloquial}»`, "");
+      } else {
+        showCameraSignStatus(`الترجمة بالعامية المصرية (${Math.round(confidence)}%): «${egyptianColloquial}»`, egyptianColloquial);
+      }
+    } catch (_err) {
+      showCameraSignStatus("تعذر تحليل الإشارة من الكاميرا حالياً — يمكنك المحاولة مجدداً أو استخدام الأزرار السريعة.", "");
+    } finally {
+      translateSignBtn.disabled = !activeStream;
+    }
+  }
+
+  async function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      const isLocalHttp = window.location.protocol === "http:" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1";
+      cameraPlaceholder.textContent = isLocalHttp
+        ? "البث الحي للكاميرا في المتصفح يتطلب رابط HTTPS العام (أو استخدم الشات الكتابي والأزرار السريعة والمترجم التفاعلي مباشرة هنا)."
+        : "متصفحك أو رابط الاتصال لا يدعم تشغيل الكاميرا مباشرة.";
+      toggleCameraBtn.disabled = true;
+      translateSignBtn.disabled = true;
+      return;
+    }
+    stopCameraStream();
+    try {
+      activeStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: currentFacingMode }, width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: false
+      });
+      cameraVideo.srcObject = activeStream;
+      await cameraVideo.play().catch(() => {});
+      cameraVideo.classList.remove("hidden");
+      cameraPlaceholder.classList.add("hidden");
+      toggleCameraBtn.textContent = "إيقاف الكاميرا";
+      switchCameraBtn.classList.remove("hidden");
+      translateSignBtn.disabled = false;
+    } catch (_err) {
+      cameraVideo.classList.add("hidden");
+      cameraPlaceholder.classList.remove("hidden");
+      cameraPlaceholder.textContent = "تعذر تشغيل الكاميرا: يرجى السماح بصلاحية الكاميرا من إعدادات المتصفح.";
+      translateSignBtn.disabled = true;
+    }
+  }
+
+  function stopCameraStream() {
+    if (activeStream) {
+      activeStream.getTracks().forEach((t) => t.stop());
+      activeStream = null;
+    }
+    cameraVideo.srcObject = null;
+    cameraVideo.classList.add("hidden");
+    cameraPlaceholder.classList.remove("hidden");
+    toggleCameraBtn.textContent = "تشغيل الكاميرا";
+    switchCameraBtn.classList.add("hidden");
+    translateSignBtn.disabled = true;
+  }
+
+  toggleCameraBtn.addEventListener("click", () => {
+    if (activeStream) stopCameraStream();
+    else startCamera();
+  });
+
+  switchCameraBtn.addEventListener("click", () => {
+    currentFacingMode = currentFacingMode === "user" ? "environment" : "user";
+    startCamera();
+  });
+
+  translateSignBtn.addEventListener("click", () => {
+    captureAndTranslateDeafCameraSign();
+  });
+
+  endSessionBtn.addEventListener("click", async () => {
+    const roomId = activeParams.roomId;
+    const clientId = getOrCreateClientId(roomId);
+    isConnected = false;
+    setUiEnabled(false);
+    cleanupListeners();
+    stopCameraStream();
+    try {
+      if (db && roomId && channelKey) {
+        await updateDoc(doc(db, "rooms", roomId, "channels", channelKey, "meta", "room"), {
+          roomStatus: "DISCONNECTED",
+          clientId: clientId,
+          clientConnected: false,
+          updatedAt: serverTimestamp()
+        });
+        await setDoc(doc(db, "rooms", roomId, "channels", channelKey, "status", "client_left"), {
+          roomId: roomId,
+          lastEvent: "CLIENT_LEFT",
+          actorRole: "DEAF_CLIENT",
+          clientId: clientId,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      }
+    } catch (_e) {}
+    setStatus("DISCONNECTED", "غادرت الغرفة");
+    showAlert("تم فصل اتصالك بالغرفة بنجاح. يمكنك إعادة الاتصال ما دامت الغرفة مفتوحة.", "info", true);
+  });
+
+  sendBtn.addEventListener("click", () => {
+    const val = messageInput.value;
+    messageInput.value = "";
+    queueAndSend(val, "TEXT", "");
+  });
+
+  messageInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      sendBtn.click();
+    }
+  });
+
+  quickChips.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const phrase = btn.getAttribute("data-phrase") || "";
+      queueAndSend(phrase, "QUICK_SIGN", phrase);
+    });
+  });
+
+  function stopQrScanStream() {
+    if (qrScanTimer) {
+      clearInterval(qrScanTimer);
+      qrScanTimer = null;
+    }
+    if (qrScanStream) {
+      qrScanStream.getTracks().forEach((t) => t.stop());
+      qrScanStream = null;
+    }
+    qrScanVideo.srcObject = null;
+    qrScanVideo.classList.add("hidden");
+    startQrScanBtn.textContent = "مسح QR بالكاميرا الآن";
+  }
+
+  async function startQrScanCamera() {
+    if (qrScanStream) {
+      stopQrScanStream();
+      qrScanHint.textContent = "";
+      return;
+    }
+    if (!("BarcodeDetector" in window)) {
+      qrScanHint.textContent = "افتح كاميرا الهاتف الأساسية ووجّهها إلى رمز QR على شاشة الموظف للانضمام تلقائياً.";
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      qrScanHint.textContent = "المتصفح يتطلب HTTPS لتشغيل كاميرا مسح QR.";
+      return;
+    }
+    try {
+      qrScanStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: false
+      });
+      qrScanVideo.srcObject = qrScanStream;
+      await qrScanVideo.play().catch(() => {});
+      qrScanVideo.classList.remove("hidden");
+      startQrScanBtn.textContent = "إيقاف كاميرا المسح";
+      qrScanHint.textContent = "وجّه الكاميرا الخلفية نحو رمز QR...";
+
+      const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+      qrScanTimer = setInterval(async () => {
+        if (!qrScanStream || qrScanVideo.readyState < 2) return;
+        try {
+          const codes = await detector.detect(qrScanVideo);
+          if (codes && codes.length > 0 && codes[0].rawValue) {
+            const parsed = Core.parseJoinUrlParams(codes[0].rawValue);
+            if (parsed.isComplete) {
+              activeParams = parsed;
+              stopQrScanStream();
+              qrScanHint.textContent = "تمت قراءة QR بنجاح — جاري الاتصال...";
+              connectToRoom();
+            }
+          }
+        } catch (_e) {}
+      }, 350);
+    } catch (_err) {
+      qrScanHint.textContent = "تعذر فتح الكاميرا — امنح إذن الكاميرا أو امسح QR بكاميرا الهاتف مباشرة.";
+    }
+  }
+
+  retryConnectBtn.addEventListener("click", () => connectToRoom());
+  startQrScanBtn.addEventListener("click", () => startQrScanCamera());
+
+  window.addEventListener("online", () => {
+    if (isConnected && !isRoomClosed && activeParams.roomId) {
+      hideAlert();
+      setStatus("CONNECTED");
+      flushOutbox(activeParams.roomId, getOrCreateClientId(activeParams.roomId));
+    }
+  });
+
+  window.addEventListener("offline", () => {
+    setStatus("RECONNECTING", "لا يوجد اتصال بالإنترنت...");
+    showAlert("انقطع الإنترنت — سيتم حفظ الرسائل وإرسالها تلقائياً عند عودة الاتصال.", "warn", false);
+  });
+
+  connectToRoom();
+</script>
+</body>
+</html>
